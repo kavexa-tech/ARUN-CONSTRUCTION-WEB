@@ -2,13 +2,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, MapPin, Mail } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
 const navLinks = [
   { name: "Home", href: "home" },
-  { name: "About Us", href: "about" },
+  { name: "About Us", href: "about-us" },
   { name: "Services", href: "services" },
   { name: "Projects", href: "projects" },
   { name: "Gallery", href: "gallery" },
@@ -18,8 +18,16 @@ const navLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visibleSections = entries
@@ -43,15 +51,30 @@ export default function Navbar() {
       if (section) observer.observe(section);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   return (
-    <header className="navbar">
+    <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="topbar">
-        <span>📍 Kadathur, Dharmapuri - 635303</span>
-        <span>✉ info@arunconstructions.com</span>
-        <span>Building Trust | Creating Spaces</span>
+        <div className="topbar-inner">
+          <span>
+            <MapPin size={13} />
+            Kadathur, Dharmapuri - 635303
+          </span>
+
+          <span>
+            <Mail size={13} />
+            Arunconstrutions@gmail.com
+          </span>
+
+          <span className="topbar-message">
+            Building Trust | Creating Spaces
+          </span>
+        </div>
       </div>
 
       <nav className="nav-container">
@@ -59,16 +82,21 @@ export default function Navbar() {
           href="#home"
           className="logo"
           onClick={() => setOpen(false)}
+          aria-label="Arun Constructions Home"
         >
           <Image
             src="/images/arun-constructions-logo.png"
-            alt="ARUN CONSTRUCTIONS"
+            alt="ARUN CONSTRUCTIONS logo"
             width={100}
             height={75}
             className="logo-image"
             priority
           />
-          <h2>ARUN CONSTRUCTION</h2>
+
+          <div className="logo-text">
+            <h2>ARUN</h2>
+            <span>CONSTRUCTIONS</span>
+          </div>
         </a>
 
         <div className={`nav-links ${open ? "active" : ""}`}>
@@ -97,17 +125,19 @@ export default function Navbar() {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
           >
-            Get a Quote <ArrowUpRight size={17} />
+            Get a Quote
+            <ArrowUpRight size={17} />
           </motion.a>
         </div>
 
         <button
           className="menu-toggle"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle navigation"
+          aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X size={25} /> : <Menu size={25} />}
         </button>
       </nav>
     </header>

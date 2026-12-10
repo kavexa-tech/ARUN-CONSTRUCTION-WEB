@@ -1,7 +1,7 @@
 
 "use client";
 
-import { MessageCircle } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 export default function WhatsAppButton() {
@@ -22,7 +22,7 @@ export default function WhatsAppButton() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.5 }}
     >
-      <MessageCircle size={28} />
+      <FaWhatsapp size={28} />
       <span>Chat with us</span>
     </motion.a>
   );
